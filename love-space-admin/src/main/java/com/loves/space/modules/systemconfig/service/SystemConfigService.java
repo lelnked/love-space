@@ -26,6 +26,7 @@ public class SystemConfigService {
     /** value 序列化后的最大长度。 */
     static final int MAX_VALUE_LENGTH = 65535;
     static final String KEY_IOS_LLM_POPUP = "ios_llm_popup";
+    static final String KEY_HARMONY_OS_LLM_POPUP = "harmony_os_llm_popup";
 
     private final SystemConfigRepository repository;
 
@@ -81,10 +82,10 @@ public class SystemConfigService {
         if (text.length() > MAX_VALUE_LENGTH) {
             throw new IllegalArgumentException("value 过长");
         }
-        if (KEY_IOS_LLM_POPUP.equals(key)) {
+        if (KEY_IOS_LLM_POPUP.equals(key) || KEY_HARMONY_OS_LLM_POPUP.equals(key)) {
             JsonNode enabledNode = value.isObject() ? value.get("enabled") : null;
             if (enabledNode == null || !enabledNode.isBoolean()) {
-                throw new IllegalArgumentException("ios_llm_popup 的 enabled 必须为布尔值");
+                throw new IllegalArgumentException(key + " 的 enabled 必须为布尔值");
             }
             return "{\"enabled\":" + enabledNode.booleanValue() + "}";
         }

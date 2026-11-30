@@ -1765,7 +1765,7 @@
       },
       "put": {
         "summary": "编辑系统配置（name/value/description，key 预置后不可改，请求体中的 key 被忽略）",
-        "description": "返回 SystemConfigItem；name 缺失/超长、description 超长 400；value 缺失或为 null 400「value 不能为空」；value 超 65535 字符 400「value 过长」；key=ios_llm_popup 时要求 value 为含布尔字段 enabled 的 JSON 对象，否则 400「ios_llm_popup 的 enabled 必须为布尔值」；不存在 404「配置不存在」。",
+        "description": "返回 SystemConfigItem；name 缺失/超长、description 超长 400；value 缺失或为 null 400「value 不能为空」；value 超 65535 字符 400「value 过长」；key=ios_llm_popup 或 harmony_os_llm_popup 时要求 value 为含布尔字段 enabled 的 JSON 对象，否则 400「{key} 的 enabled 必须为布尔值」；不存在 404「配置不存在」。",
         "parameters": [
           {
             "name": "id",
@@ -2663,7 +2663,7 @@
             "description": "配置名称"
           },
           "value": {
-            "description": "配置值：结构由配置 key 决定，不可为 null；序列化后 ≤65535 字符（如 ios_llm_popup 为 {\"enabled\": boolean}）"
+            "description": "配置值：结构由配置 key 决定，不可为 null；序列化后 ≤65535 字符（如 ios_llm_popup、harmony_os_llm_popup 均为 {\"enabled\": boolean}）"
           },
           "description": {
             "type": "string",

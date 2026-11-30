@@ -30,6 +30,7 @@ class SystemConfigReadIT extends AbstractPostgresIntegrationTest {
     void setUp() {
         repository.deleteAll();
         save("ios_llm_popup", "{\"enabled\":true}");
+        save("harmony_os_llm_popup", "{\"enabled\":true}");
         save("a.one", "1");
         save("b.two", "[1,2]");
     }
@@ -64,6 +65,22 @@ class SystemConfigReadIT extends AbstractPostgresIntegrationTest {
         repository.save(c);
         mockMvc.perform(get("/api/app/system-configs/ios_llm_popup").header("X-API-Key", TEST_API_KEY))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.value.enabled").value(false));
+    }
+
+    // @scenario: system-config/后台编辑系统配置#编辑 harmony_os_llm_popup value 后 App 立即读到新值
+    @Test
+    void readsLatestHarmonyOsValueWithoutCache() throws Exception {
+        mockMvc.perform(get("/api/app/system-configs/harmony_os_llm_popup").header("X-API-Key", TEST_API_KEY))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.key").value("harmony_os_llm_popup"))
+                .andExpect(jsonPath("$.value.enabled").value(true));
+        SystemConfig c = repository.findByKey("harmony_os_llm_popup").orElseThrow();
+        c.setValue("{\"enabled\":false}");
+        repository.save(c);
+        mockMvc.perform(get("/api/app/system-configs/harmony_os_llm_popup").header("X-API-Key", TEST_API_KEY))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.key").value("harmony_os_llm_popup"))
                 .andExpect(jsonPath("$.value.enabled").value(false));
     }
 

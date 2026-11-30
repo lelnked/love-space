@@ -4,6 +4,7 @@ import { AxiosError } from "axios";
 import PageMeta from "../../components/common/PageMeta";
 import { useToast } from "../../context/ToastContext";
 import { SystemConfigItem, getSystemConfig } from "../../api/systemConfigs";
+import HarmonyOsLlmPopupForm from "./HarmonyOsLlmPopupForm";
 import IosLlmPopupForm from "./IosLlmPopupForm";
 
 /**
@@ -46,6 +47,8 @@ export default function SystemConfigForm() {
   switch (config.key) {
     case "ios_llm_popup":
       return <IosLlmPopupForm config={config} />;
+    case "harmony_os_llm_popup":
+      return <HarmonyOsLlmPopupForm config={config} />;
     default:
       return (
         <div>

@@ -17,6 +17,11 @@ export interface IosLlmPopupConfigValue {
   enabled: boolean;
 }
 
+/** harmony_os_llm_popup 配置项的 value 结构。 */
+export interface HarmonyOsLlmPopupConfigValue {
+  enabled: boolean;
+}
+
 export interface SystemConfigQuery {
   keyword?: string;
   page?: number;
